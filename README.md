@@ -2,7 +2,7 @@
 
 Study game for CHEM 3A, matched to Lecture 30 (Nuclear Chemistry), the Chapter 14 learning objectives in Canvas, the Week 17 MyOpenMath homework, and the CHEM 3A textbook's Chapter 14. Live at https://itsdrdan.github.io/nuclear/.
 
-Current version: 1.7
+Current version: 1.8
 
 - `index.html`: the whole game (standalone). Loads the brand kit (`games/brand/itsdrdan.css`, `embed.js`), `chemparse.v2.js` and `games/track.js` for anonymous stats.
 - Modes:
@@ -22,6 +22,7 @@ Current version: 1.7
 - 📊 Class report (v1.7): [report.html](https://itsdrdan.github.io/nuclear/report.html) shows Dr. Dan which topics to reteach (first-try right rate per topic), the most common slips, Exam rehearsal scores and times, and practice by mode, for the last 7, 30 or 120 days. It reads the anonymous stats the game sends through games/track.js (topic, first-try right/wrong, slip as `nuc-<code>`, and for Skill Check runs a random run code and seconds); no names or typed answers. Built from `tools/report-src.html` by `tools/build.js`.
 - ♿ Accessibility (v1.7): axe-core 4.10.2 scan of every mode (question, selected, checked, Exam rehearsal and summary states) and the report page: 0 issues. Text contrast checked by hand on gradient backgrounds (Check button, choice numbers, video label darkened to 4.5:1 or more). Lab canvases have live text descriptions; sliders speak their units; the Shield Lab announces one settled reading after a change instead of the count that changes twice a second; focus moves to the question after choosing a Skill Check type.
 - Deep links: `?mode=decay|balance|shield|half|power|ideas|quiz`, and `&sys=<sample>` for the Decay Lab (`u238 ra226 am241 c14 i131 co60 f18 i125 tc99m`) or Half-Life Lab (`i131 tc99m c14 co60 ir192 rn222 f18`), e.g. `?mode=decay&sys=c14`.
+- 📺 Present to class (v1.8, hidden teacher switch): add `?present` to the link (or press Shift+P on a laptop) to send 5 or 10 Skill Check questions to the Final Boss Class Game (`../finalexam/assets/present.js`: projector, phones, teams, teacher report). Fill-in-the-box equations become "which one fills the ? box" (wrong choices don't balance, and the reason says which numbers); typed half-life and dose answers use the game's own slips as wrong choices. See finalexam INSTRUCTORS.md.
 - Source: edit `tools/page-src.html` (page, questions, UI) and `tools/engine-src.js` (nuclear data and the four labs), then `node tools/build.js` to rebuild `index.html`.
 - Tests: `node tools/check.js` (≈35,000 checks: every generated question has its answer among the choices and a reason for each wrong choice; every nuclear equation balances with real element symbols; numeric answers pass their own sig-fig rule; lecture-slide and MyOpenMath values; the fission lab sustains a chain with large fuel, fizzles with small fuel and stops with the rods in; fusion only when hot).
 
