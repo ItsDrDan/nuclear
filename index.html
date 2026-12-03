@@ -788,10 +788,10 @@ const DOSE=[
    slips:[[D*c,'Dose ÷ concentration, not ×: the mCi should cancel and leave mL.','unitFlip'],[tot/D,'Find the concentration (mCi per mL) first, then divide the dose by it.','unitFlip']],
    hint:'Concentration = mCi ÷ mL. Volume = dose ÷ concentration.',why:`${nf(tot,3)} mCi ÷ ${nf(mL,3)} mL = ${nf(c,3)} mCi/mL. ${nf(D,3)} mCi ÷ ${nf(c,3)} mCi/mL = ${nf(ans,3)} mL.`,video:'medical',topic:'dose'})},
  ()=>{const pc=pick([4.00,2.00,8.00,10.0]),ans=pc*0.037;
-  return numQ({prompt:`The EPA suggests fixing a home if radon in the air reaches ${nf(pc,3)} pCi per liter. Express this in becquerels per liter (Bq/L). (1 pCi = 0.037 Bq)`,unit:'Bq/L',answer:ans,
+  return numQ({prompt:`${pc===4?'The EPA suggests fixing a home if radon in the air reaches 4.00 pCi per liter.':`A home radon test reads ${nf(pc,3)} pCi per liter of air (the EPA suggests fixing a home at 4.00 pCi per liter or more).`} Express this in becquerels per liter (Bq/L). (1 pCi = 0.037 Bq)`,unit:'Bq/L',answer:ans,
    map:stepsMap([{p:'How many Bq equal 1 pCi?',a:0.037,h:'1 Ci = 3.7 × 10¹⁰ Bq and 1 pCi = 10⁻¹² Ci, so 1 pCi = 0.037 Bq.'},{p:`${nf(pc,3)} pCi/L × 0.037 Bq/pCi = ?`,a:ans,h:'Multiply. pCi cancels.'}],'Round to 3 significant figures and type it in the answer box.'),
    slips:[[pc/0.037,'1 pCi is only 0.037 Bq, so the number of Bq is smaller: multiply by 0.037.','unitFlip'],[pc*3.7,'1 pCi = 0.037 Bq, not 3.7 Bq.','unitFactor']],
-   hint:'1 pCi = 0.037 Bq. Multiply pCi/L by 0.037 Bq/pCi.',why:`${nf(pc,3)} pCi/L × 0.037 Bq/pCi = ${nf(ans,3)} Bq/L. One decay every 7 seconds or so in each liter of air.`,video:'background',topic:'dose'})},
+   hint:'1 pCi = 0.037 Bq. Multiply pCi/L by 0.037 Bq/pCi.',why:`${nf(pc,3)} pCi/L × 0.037 Bq/pCi = ${nf(ans,3)} Bq/L. That is about one decay every ${Math.round(1/ans)} seconds in each liter of air.`,video:'background',topic:'dose'})},
  ()=>{const d=pick([0.850,1.20,2.40,4.50,0.600]),ans=d/50*100;
   return numQ({prompt:`A nuclear medicine technologist’s dosimeter shows ${nf(d,3)} mSv for the year. The yearly limit for radiation workers is 50 mSv. What percent of the limit is that?`,unit:'%',answer:ans,
    map:stepsMap([{p:`Fraction of the limit: ${nf(d,3)} mSv ÷ 50 mSv = ?`,a:d/50,h:'Divide the dose by the limit. The units cancel.'},{p:'Multiply by 100% = ?',a:ans,h:'A fraction times 100 is a percent.'}],'Round to 3 significant figures (the limit 50 mSv is exact) and type it in the answer box.'),
