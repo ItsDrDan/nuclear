@@ -158,7 +158,7 @@ details.howto ul{margin:0 18px 14px;padding-left:22px;line-height:1.6}
 </style>
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
-<script src="https://itsdrdan.github.io/games/brand/tour.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
 <script src="../finalexam/assets/present.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
@@ -931,9 +931,9 @@ document.addEventListener('touchend',e=>{const b=e.target.closest&&e.target.clos
 (()=>{const row=document.querySelector('.btnrow');if(!row||!('IntersectionObserver' in window))return;let vis=false;const apply=()=>{const f=document.querySelector('.ddfb-float');if(f)f.classList.toggle('eq-hide',vis)};
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;apply()}).observe(row);new MutationObserver(apply).observe(document.body,{childList:true})})();
 buildModes();renderJ();next();
-/* first-time tour (games/brand/tour.v1.js): once per device for a new student; never over a ?mode= or ?sys= deep link (textbook boxes); 🧭 Tour replays it */
+/* first-time tour (games/brand/tour.v2.js): once per device for a new student; never over a ?mode= or ?sys= deep link (textbook boxes); 🧭 Tour replays it */
 if(window.ddTour)ddTour.init({id:'nuclear',button:'#tourSlot',isNew:()=>!J.xp&&!J.correct&&!J.bestQuiz&&!Object.keys(J.slips||{}).length,auto:()=>{const P=new URLSearchParams(location.search);return !P.get('mode')&&!P.get('sys')},steps:()=>[
- ['#modes','All the modes. New? Start with <b>⚛️ Decay Lab</b>. Tap a mode to switch any time.'],
+ ['#modes','All the modes. New? Start with <b>Decay Lab</b>. Tap a mode to switch any time.'],
  ['#taskBox','This box says <b>👉 what to do in the lab</b>. Do it first, then answer below.'],
  ['#labHere .ctrls[aria-label="Decay buttons"]','The decay buttons. Tap <b>α Alpha</b> or <b>β⁻ Beta</b> and watch the nucleus and its equation change.'],
  ['.btnrow','<b>Check Answer</b> when you are ready. <b>💡 Hint</b> gives a clue. <b>👀 Show Answer</b> reveals it but earns no point.'],
