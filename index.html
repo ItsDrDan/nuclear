@@ -1114,7 +1114,7 @@ function quizPick(){stopLabs();clearInterval(startQuiz.tk);state.quiz=null;state
 function chainParts(q){const a=[];for(let p=q;p;p=p.prev)a.unshift({prompt:p.prompt,ans:ansText(p),why:p.why,yours:p.yours||''});return a}
 function yours(q){if(q.type==='num'){const i=$('numIn');return i&&i.value.trim()?esc(i.value.trim())+(q.unit?' '+q.unit:''):''}
  if(q.type==='nuc'){const b=$('nucBox');return b?[...b.querySelectorAll('.blank')].map(k=>`${esc(k.querySelector('.bA').value)}/${esc(k.querySelector('.bZ').value)} ${esc(k.querySelector('.bS').value)}`).join(', '):''}return state.sel||''}
-function quizSummary(){const Q=state.quiz,n=Q.res.filter(r=>r.ok).length,tot=Q.res.length,X=Q.kind==='exam',secs=Math.round((Date.now()-Q.t0)/1000);Q.over=true;clearInterval(startQuiz.tk);
+function quizSummary(){const Q=state.quiz,n=Q.res.filter(r=>r.ok).length,tot=Q.res.length,X=Q.kind==='exam',secs=Math.round((Date.now()-Q.t0)/1000);Q.over=true;if(window.ddParty&&n>=Math.ceil(tot*.8))ddParty.celebrate({big:true});/* finished a Skill Check: big celebration (party.v1.js) */clearInterval(startQuiz.tk);
  J.bestQuiz=Math.max(J.bestQuiz||0,Math.round(n/tot*10));
  if(X){J.xp+=10*n;J.correct+=n;J.modes.quiz=(J.modes.quiz||0)+n}/* exam points are given at the end, so no right/wrong shows during the exam */
  try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}earn();renderJ();
