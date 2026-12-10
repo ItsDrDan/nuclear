@@ -167,6 +167,7 @@ details.howto ul{margin:0 18px 14px;padding-left:22px;line-height:1.6}
 <script src="../finalexam/assets/present.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script><!-- "How we solve it in class" cards (ddMethod) -->
 </head><body>
 <div class="toast" id="toast" role="status"></div>
 <div class="app">
@@ -758,6 +759,10 @@ function award(assisted){const before=Math.floor(J.xp/100);if(assisted)J.xp+=2;e
  earn();if(Math.floor(J.xp/100)>before)toast('Level up!');try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
 function stats(){[['nCorrect',state.correct],['nStreak',state.streak],['nAssist',state.assist]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}})}
 function fb(k,h){$('fb').className='fb '+k;$('fb').innerHTML=h}
+/* "How we solve it in class" card (shared games/brand/methods.v1.js), picked from the question's topic. Shown only with the answer
+   (right, shown, or a missed Skill Check practice question), never in the Exam rehearsal. Dose math, fission/fusion and health have no class method card. */
+const METHOD_OF={balance:'nuc.balance',bomb:'nuc.balance',dtype:'nuc.decayTypes',types:'nuc.decayTypes',series:'nuc.decayTypes',halfcalc:'nuc.halfLife',halfidea:'nuc.halfLife',pen:'nuc.shielding',iso:'atom.isotopes'};
+function methodCard(q){const id=q&&METHOD_OF[q.topic];return id&&window.ddMethod?ddMethod.html(id):''}
 /* anonymous stats (games/track.js): first-try right/wrong per topic, the first slip (prefixed nuc- so the class report can find it),
    and for Skill Check runs a random run code and seconds, so report.html can score each Exam rehearsal. No typed answers are sent. */
 /* question code + outcome: fixed multiple choice sends the first choice picked (pick), the right one (key) in stored order and a
@@ -895,7 +900,7 @@ function finish(revealed,quizWrong){const X=exam();state.done=true;['checkBtn','
  if(state.mode==='quiz'){const last=state.quiz.i+1>=state.quiz.plan.length;$('newBtn').textContent=last?'See my results →':'Next question →';
   if(X){$('qArea').querySelectorAll('.opt').forEach(b=>b.disabled=true);log(!quizWrong&&!state.chainMiss);fb('saved',`📝 Answer saved. Tap <b>${last?'See my results →':'Next question →'}</b>`);setTimeout(()=>$('nextBottom').focus({preventScroll:true}),0);return}}
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.options&&q.options[+b.dataset.i]===q.answer)b.classList.add('right')});
- const ansTxt=ansText(q),why=MF.disp(q.why),wl=q.type==='mc'?whyList(q):'';
+ const ansTxt=ansText(q),why=MF.disp(q.why),wl=(q.type==='mc'?whyList(q):'')+methodCard(q);
  if(quizWrong){state.streak=0;log(false);stats();fb('bad',`❌ Not this time. The answer is <b>${ansTxt}</b>.<br>${why}${wl}`);return}
  if(revealed){state.assist++;state.streak=0;log(false);fb('good',`👀 <b>${ansTxt}</b><br>${why}${wl}<br><small>Assisted: no point this time. <button class="linkbtn" onclick="openVideo()">🎥 Review with Dr. Dan</button></small>`);award(true)}
  else{state.correct++;state.streak++;log(true);confetti();fb('good','✅ Correct! '+why+wl);award(false)}stats();
@@ -977,7 +982,7 @@ buildModes();renderJ();next();
 if(window.ddTour)ddTour.init({id:'nuclear',button:'#tourSlot',isNew:()=>!J.xp&&!J.correct&&!J.bestQuiz&&!Object.keys(J.slips||{}).length,auto:()=>{const P=new URLSearchParams(location.search);return !P.get('mode')&&!P.get('sys')},steps:()=>[
  ['#modes','The modes go in order: <b>Learn</b>, then <b>Practice</b>, then <b>Test yourself</b>. New? Start with <b>Decay Lab</b>. Tap a mode to switch any time.'],
  ['#labHere .ctrls[aria-label="Decay buttons"]','The box above says <b>👉 what to do</b>. Tap <b>α Alpha</b> or <b>β⁻ Beta</b> and watch the nucleus and its equation change.'],
- ['.btnrow','<b>Check Answer</b> when you are ready. <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> reveals it but earns no point. After you check, <b>Next question →</b> shows up right under the explanation.'],
+ ['.btnrow','<b>Check Answer</b> when you are ready. <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> reveals it but earns no point. Under the answer, <b>📋 How we solve it in class</b> lists the steps the way Dr. Dan does them in class. After you check, <b>Next question →</b> shows up right under the explanation.'],
  ['#newBtn','Want a different question? Tap <b>Skip ↻</b>. It costs nothing.'],
  ['#refPanel','<b>🧠 Reference</b>: decay types, half-life steps, and radiation units. Tap to open it.'],
  ['#journey','<b>🌟 Chemistry Journey</b>: your XP, level, and badges. Progress saves on this device.'],
