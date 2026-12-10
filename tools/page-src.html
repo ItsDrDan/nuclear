@@ -594,7 +594,7 @@ if(window.ddMath)window.ddMath.config({vars:['n','Z'],coef:['n'],units:['days','
 const MF={
  V:x=>'<i class="dd-v">'+x+'</i>',
  FR:(a,b)=>'<span class="dd-fr"><span>'+a+'</span><span>'+b+'</span></span>',
- pre:s=>String(s).replace(/(\d[\d.,]*(?: [A-Za-z]+)?) ÷ (\d[\d.,]*(?: [A-Za-z]+\/[A-Za-z]+))/g,(m,a,b)=>MF.FR(a,b)).replace(/\bA(?= [−+] \d| stays| same)|(?<=numbers, )A(?=\))/g,()=>MF.V('A')).replace(/\bA − Z\b/g,()=>MF.V('A')+' − '+MF.V('Z')).replace(/\bE = mc²/g,()=>'<span style="white-space:nowrap">'+MF.V('E')+' = '+MF.V('m')+MF.V('c')+'²</span>'),
+ pre:s=>String(s).replace(/(\d[\d.,]*(?: [A-Za-z]+)?) ÷ (\d[\d.,]*(?: [A-Za-z]+\/[A-Za-z]+))/g,(m,a,b)=>MF.FR(a,b)).replace(/\bA(?= [−+] \d| stays| same)|(numbers, )A(?=\))/g,(m,p)=>(p||'')+MF.V('A')).replace(/\bA − Z\b/g,()=>MF.V('A')+' − '+MF.V('Z')).replace(/\bE = mc²/g,()=>'<span style="white-space:nowrap">'+MF.V('E')+' = '+MF.V('m')+MF.V('c')+'²</span>'),
  post:s=>s.replace(/([₀-₉]|<span class="sy"[^>]*>|<sub>0<\/sub><\/span><span class="sy"[^>]*>)<i class="dd-v">n<\/i>/g,'$1n').replace(/<i class="dd-v">n<\/i>(?= Neutron)/g,'n').replace(/(\d p, \d+ |p → )<i class="dd-v">n<\/i>/g,'$1n').replace(/<i class="dd-v">n<\/i>(?= → p)/g,'n'),
  ts:s=>window.ddMath&&s?MF.post(window.ddMath.ts(MF.pre(s))):s,
  NUC:/^(?:\d+ )?[¹²³⁴⁵⁶⁷⁸⁹⁰ᵐ]+[₀-₉₊₋]+(?:[A-Z][a-z]?|[enγ])(?: \+ (?:\d+ )?[¹²³⁴⁵⁶⁷⁸⁹⁰ᵐ]+[₀-₉₊₋]+(?:[A-Z][a-z]?|[enγ]))* → (?:\d+ )?[¹²³⁴⁵⁶⁷⁸⁹⁰ᵐ]+[₀-₉₊₋]+(?:[A-Z][a-z]?|[enγ])(?: \+ (?:\d+ )?[¹²³⁴⁵⁶⁷⁸⁹⁰ᵐ]+[₀-₉₊₋]+(?:[A-Z][a-z]?|[enγ]))*$/,
@@ -603,11 +603,13 @@ const MF={
   const m=body.match(/^([\s\S]*?(?:\(for example |: |, so |For example ))([\s\S]*?)(\)?)$/);
   if(m&&MF.NUC.test(m[2].replace(/<[^>]*>/g,'')))return m[1].replace(/ $/,'')+window.ddMath.eq(m[2])+m[3];
   return p},
+ /* cut(s) = s.split at the spaces after "." or ";" (no regex lookbehind anywhere: iOS Safari < 16.4 cannot parse one, and then the whole script fails) */
+ cut(s){const out=[],re=/[.;]\s+(?=\S)/g;let last=0,m;while((m=re.exec(s))){out.push(s.slice(last,m.index+1));last=re.lastIndex}out.push(s.slice(last));return out},
  disp(s){if(!window.ddMath||!s)return s;
   const h=window.ddMath.ts(MF.pre(s)).replace(/(\d) × (?=10)/g,'$1 × ');
   return MF.post(h.split(/(<br\s*\/?>|<ul[\s\S]*?<\/ul>|<div[\s\S]*?<\/div>|<table[\s\S]*?<\/table>)/).map((seg,i)=>{if(i%2)return seg;const out=[];let run=[];
    const flush=()=>{if(run.length)out.push(window.ddMath.disp(run.join(' ')));run=[]};
-   for(const p of seg.split(/(?<=[.;])\s+(?=\S)/)){const r=MF.line(p);if(r===p)run.push(p);else{flush();out.push(r)}}flush();return out.join(' ')}).join(''))}};
+   for(const p of MF.cut(seg)){const r=MF.line(p);if(r===p)run.push(p);else{flush();out.push(r)}}flush();return out.join(' ')}).join(''))}};
 const GEN={
  decay(){const sys=state.labSys&&DL_SYS.some(d=>d[0]===state.labSys)?state.labSys:pick(DL_SYS)[0];return pickNew('dl'+sys,DLQ.filter(d=>d.for.includes(sys))).f(sys)},
  balance(){return pickNew('bal',[balProd,balProd,balPart,balWords,bombQ,bombQ,dtypeQ,multiQ,seriesQ])()},

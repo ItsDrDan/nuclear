@@ -5,6 +5,7 @@
    option, or a letter that is not a variable here is italic (the neutron n in ¹₀n or a drawn nuclide, an element, a unit). */
 const fs=require('fs'),path=require('path');
 const html=fs.readFileSync(path.join(__dirname,'..',process.argv[2]||'index.html'),'utf8');
+if (/\(\?<[=!]/.test(html)) { console.log('FAIL index.html has a regex lookbehind: iOS Safari before 16.4 cannot parse it and the whole script fails'); process.exit(1); }
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 global.window={};global.matchMedia=()=>({matches:false});
 const M=require('../../games/brand/mathfmt.v1.js');window.ddMath=M;
