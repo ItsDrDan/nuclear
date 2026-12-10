@@ -2,7 +2,7 @@
 
 Study game for CHEM 3A, matched to Lecture 30 (Nuclear Chemistry), the Chapter 14 learning objectives in Canvas, the Week 17 MyOpenMath homework, and the CHEM 3A textbook's Chapter 14. Live at https://itsdrdan.github.io/nuclear/.
 
-Current version: 1.10
+Current version: 1.12
 
 - `index.html`: the whole game (standalone). Loads the brand kit (`games/brand/itsdrdan.css`, `embed.js`), `chemparse.v2.js` and `games/track.js` for anonymous stats.
 - Modes:
@@ -21,6 +21,7 @@ Current version: 1.10
 - 🧭 First-time tour: shared `games/brand/tour.v2.js`, once per device for a new student, never over a `?mode=` or `?sys=` deep link; the 🧭 Tour button replays it.
 - Next and Check keep the question on screen (also inside Canvas), using `ddView` from `embed.js` (v1.9.1).
 - 📐 OpenStax-style equations (v1.10, shared `games/brand/mathfmt.v1.js`, display only): worked answers put each equation on its own centered line (n = time ÷ half-life, amount × (½)ⁿ, Top/Bottom balancing sums, unit conversions, and nuclear equations such as ²₁H + ³₁H → ⁴₂He + ¹₀n), divisions become stacked fractions, and n (half-lives), A, Z and E = mc² are italic. The neutron n stays upright. Wording, answers and grading are unchanged.
+- ⏳ Halving arrows only (v1.12): half-life rules, hints and explanations use the class method (number of half-lives = time ÷ half-life, then one halving arrow per half-life, e.g. 64.0 → 32.0 → 16.0 → 8.00 mg; doubling arrows to work backward). No (½)ⁿ or 2ⁿ formula is shown.
 - 📊 Class report (v1.7): [report.html](https://itsdrdan.github.io/nuclear/report.html) shows Dr. Dan which topics to reteach (first-try right rate per topic), the most common slips, Exam rehearsal scores and times, and practice by mode, for the last 7, 30 or 120 days. It reads the anonymous stats the game sends through games/track.js (topic, first-try right/wrong, slip as `nuc-<code>`, and for Skill Check runs a random run code and seconds); no names or typed answers. Built from `tools/report-src.html` by `tools/build.js`.
 - ♿ Accessibility (v1.7): axe-core 4.10.2 scan of every mode (question, selected, checked, Exam rehearsal and summary states) and the report page: 0 issues. Text contrast checked by hand on gradient backgrounds (Check button, choice numbers, video label darkened to 4.5:1 or more). Lab canvases have live text descriptions; sliders speak their units; the Shield Lab announces one settled reading after a change instead of the count that changes twice a second; focus moves to the question after choosing a Skill Check type.
 - Deep links: `?mode=decay|balance|shield|half|power|ideas|quiz`, and `&sys=<sample>` for the Decay Lab (`u238 ra226 am241 c14 i131 co60 f18 i125 tc99m`) or Half-Life Lab (`i131 tc99m c14 co60 ir192 rn222 f18`), e.g. `?mode=decay&sys=c14`.
