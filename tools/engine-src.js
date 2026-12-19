@@ -53,6 +53,13 @@ const FUSION=[
 const term=([c,A,Z,p])=>({coef:c,x:p?PART[p]:N(A,Z)});
 /* rough centre of the band of stability (N ≈ Z for light nuclei, ≈1.5 Z for heavy) */
 const bandN=Z=>Z+0.0064*Z*Z;
+/* Lightest and heaviest stable mass number for Z = 1..83 (Tc and Pm have none; their midpoints sit between the β⁺ and β⁻ sides).
+   Used for the Decay Lab status line, so it matches the real nuclides instead of the rough drawn band. */
+const STAB_RANGE=('1-2 3-4 6-7 9-9 10-11 12-13 14-15 16-18 19-19 20-22 23-23 24-26 27-27 28-30 31-31 32-36 35-37 36-40 39-41 40-48 45-45 46-50 50-51 50-54 55-55 54-58 59-59 58-64 63-65 64-70 69-71 70-76 75-75 74-82 79-81 78-86 85-87 84-88 89-89 90-96 93-93 92-100 '+
+ '97.5-97.5 96-104 103-103 102-110 107-109 106-116 113-115 112-124 121-123 120-130 127-127 124-136 133-133 130-138 138-139 136-142 141-141 142-150 146.5-146.5 144-154 151-153 152-160 159-159 156-164 165-165 162-170 169-169 168-176 175-176 174-180 180-181 180-186 185-187 184-192 191-193 190-198 197-197 196-204 203-205 204-208 209-209').split(' ').map(r=>r.split('-').map(Number));
+const STABLE_SET=new Set(['1,1','2,1','3,2','4,2','12,6','13,6','14,7','15,7','16,8','17,8','18,8','19,9','59,27','58,28','60,28','127,53','131,54','125,52','99,44','206,82','207,82','208,82','209,83']);
+function bandStatus(A,Z){if(STABLE_SET.has(A+','+Z))return 'Stable: inside the band of stability';const r=STAB_RANGE[Z-1];if(!r)return null;
+ return A>r[1]?'Above the band: too many neutrons':A<r[0]?'Below the band: too few neutrons':'In the band of stability'}
 
 /* ============================== LAB SHELL (shared) ============================== */
 const LW=600,LH=320;
@@ -109,7 +116,7 @@ const Decay=(()=>{
  function chainTxt(){let x=s.start;const parts=[nshort(x)];s.hist.forEach(m=>{x=decayOf(x,m).prod;parts.push(`<span class="ch">${DSYM[m]}</span> ${nshort(x)}`)});return 'Chain: '+parts.join(' ')}
  function paint(){if(!el.eq)return;const c=s.cur,Nn=c.A-c.Z,band=bandN(c.Z);
   setTxt(el.name,nname(c));setTxt(el.p,String(c.Z));setTxt(el.n,String(Nn));setTxt(el.np,c.Z?(Nn/c.Z).toFixed(2):'—');
-  setTxt(el.st,c.m?'Excited (m): extra energy in the nucleus':c.Z===82&&c.A>=206&&c.A<=208&&!c.m?'Stable: the end of a natural decay series':c.Z>83?'Too big (Z > 83): alpha decay likely':Nn>band+0.6?'Above the band: too many neutrons':Nn<band-0.6?'Below the band: too few neutrons':'Near the band of stability');
+  setTxt(el.st,c.m?'Excited (m): extra energy in the nucleus':c.Z===82&&c.A>=206&&c.A<=208&&!c.m?'Stable: the end of a natural decay series':c.Z>83?'Too big (Z > 83): alpha decay likely':bandStatus(c.A,c.Z)||(Nn>band+0.6?'Above the band: too many neutrons':Nn<band-0.6?'Below the band: too few neutrons':'Near the band of stability'));
   if(s.last){const e=s.last.eq;
    el.eq.innerHTML=`<div class="eqbig">${eqHTML(e.L,e.R)}</div><div class="sums"><span>Top (mass numbers): ${e.L.map(q=>q.x.A).join(' + ')} = ${e.R.map(q=>q.x.A).join(' + ')} ✔</span><span>Bottom (atomic numbers): ${e.L.map(q=>q.x.Z).join(' + ').replace(/-/g,'−')} = ${e.R.map(q=>q.x.Z).join(' + ').replace(/-/g,'−')} ✔</span></div>`+(s.hist.length>1?`<div class="chain">${chainTxt()}</div>`:'')}
   else el.eq.innerHTML=`<div class="eqbig">${nucHTML(c)}</div><p class="cap" style="text-align:center">Tap a decay button above. The nuclear equation appears here.</p>`;

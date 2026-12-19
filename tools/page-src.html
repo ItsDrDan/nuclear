@@ -167,23 +167,17 @@ details.howto ul{margin:0 18px 14px;padding-left:22px;line-height:1.6}
 /* Desktop layout (1100 px and wider). Phones and tablets are unchanged: .mgroup is display:contents there. */
 .mgroup{display:contents}
 @media(min-width:1100px){
-.modes{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:stretch}
-.modes>.mgroup{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px 10px;flex:var(--n) 1 calc(var(--n)*150px);align-content:start;min-width:0}
-.modes .mgroup>.dd-group{margin:0}
+/* desktop: the play card uses the shared .dd-split rules and the mode picker .dd-modes-wide (itsdrdan.css). Only page-level bits stay here. */
 .modes .mode{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;row-gap:4px;padding:10px 8px}.modes .mode .ic{grid-row:auto}.modes .mode.solo{grid-column:auto}
 .main:has(#practice #labHere:not(:empty)){grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"card card card" "ref jour vid"}
-#practice:has(#labHere:not(:empty)){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr);grid-template-rows:repeat(14,auto) 1fr;column-gap:20px;align-items:start}
-#practice:has(#labHere:not(:empty))>*{grid-column:2;min-width:0}
-#practice:has(#labHere:not(:empty))>.toprow{grid-column:1/-1;grid-row:1}
-#practice:has(#labHere:not(:empty))>#qArea{display:contents}
-#practice:has(#labHere:not(:empty))>#qArea>*{grid-column:2;min-width:0}
-#practice:has(#labHere:not(:empty))>#qArea>#labHere{grid-column:1;grid-row:2/16;margin-top:0}
 #practice:has(#labHere:not(:empty)) .options{grid-template-columns:1fr}
 }
+
 </style>
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
-<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script>
+<script src="https://itsdrdan.github.io/games/brand/calc.v1.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/mathfmt.v1.js"></script><!-- shared OpenStax-style equations: italic variables, stacked fractions, centered equation lines (display only) -->
 <script src="https://itsdrdan.github.io/games/track.js" defer></script>
 <script src="../finalexam/assets/present.js" defer></script>
@@ -213,12 +207,12 @@ html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
  <li><b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> reveals it but earns no point.</li>
  <li><b>Skip ↻</b> gives you a different question (not in the Skill Check).</li>
  <li><b>🎯 Skill Check</b> gives you a study plan.</li></ul></details></div>
-<nav class="modes" id="modes" aria-label="Choose a mode"></nav>
+<nav class="modes dd-modes-wide" style="--dd-tile:110px" id="modes" aria-label="Choose a mode"></nav>
 <div class="main">
-<section class="card" id="practice">
- <div class="toprow"><h2 id="modeTitle" tabindex="-1">Mode</h2><button type="button" class="dd-btn-quiet" id="newBtn">Skip ↻</button><div class="stats">
+<section class="card dd-split" id="practice" style="--dd-cols:minmax(0,1.4fr) minmax(360px,1fr)">
+ <div class="toprow dd-split-full"><h2 id="modeTitle" tabindex="-1">Mode</h2><button type="button" class="dd-btn-quiet" id="newBtn">Skip ↻</button><div class="stats">
   <span class="stat s1"><b id="nCorrect">0</b><small>✅ Correct</small></span><span class="stat s2"><b id="nStreak">0</b><small>🔥 Streak</small></span><span class="stat s3"><b id="nAssist">0</b><small>👀 Assisted</small></span></div></div>
- <div id="qArea"></div>
+ <div id="qArea" class="dd-split-pass"></div>
  <div class="btnrow dd-answer"><button class="btn check dd-btn" id="checkBtn">Check Answer</button><button class="btn hint dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn show dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
  <div class="hintbox" id="hintBox"></div><div class="fb" id="fb" role="status" aria-live="polite"></div>
  <button type="button" class="btn dd-btn dd-wide hidden" id="nextBottom" style="margin-top:12px">Next question →</button>
@@ -331,7 +325,7 @@ const DLQ=[
   hint:'Watch the proton and neutron counts before and after you tap.',video:'beta',topic:'types'})}},
  {for:BETA_SYS,f:sys=>{const p=dlP(sys),r0=((p.A-p.Z)/p.Z).toFixed(2),r1=((p.A-p.Z-1)/(p.Z+1)).toFixed(2);return mc({prompt:`The neutron-to-proton ratio of ${nname(p)} is ${r0}: too many neutrons. Tap β⁻. What happens to the ratio?`,lab:{kind:'decay',sys},task:{say:'Tap <b>β⁻ Beta</b> and watch the ratio and the dot on the band chart.'+RETRY,ok:s=>s.hist.join()==='beta'},
   choices:[['It goes down, toward the band of stability',true,`${r0} → ${r1}: one neutron became a proton, so there are fewer neutrons per proton. That is why neutron-rich nuclei undergo beta decay.`],['It goes up, away from the band',false,'One neutron turned into a proton, so neutrons went down and protons went up: the ratio drops.'],
-   ['It stays the same',false,'Only gamma emission leaves the numbers unchanged. Beta decay turns a neutron into a proton.'],['It becomes exactly 1.00',false,`It moves toward the band, but one beta decay only changes it to ${r1}.`]],
+   ['It stays the same',false,'Only gamma emission leaves the numbers unchanged. Beta decay turns a neutron into a proton.'],r1==='1.00'?['It drops below 1.00',false,`One beta decay takes it from ${r0} to exactly ${r1}, not below. Seven neutrons and seven protons: the new nucleus is stable.`]:['It becomes exactly 1.00',false,`It moves toward the band, but one beta decay only changes it to ${r1}.`]],
   hint:'Ratio = neutrons ÷ protons. Beta decay: neutrons − 1, protons + 1.',video:'band',topic:'types'})}},
  {for:['f18'],f:sys=>{const p=dlP(sys),d=decayOf(p,'positron').prod;return mc({prompt:'Fluorine-18 (used in PET scans) has too few neutrons. Tap β⁺. Which nucleus forms?',lab:{kind:'decay',sys},task:{say:'Tap <b>β⁺ Positron</b> once.'+RETRY,ok:s=>s.hist.join()==='positron'},
   choices:[[nucS(d),true,'A proton became a neutron and a positron (⁰₊₁e) left: mass stays 18, atomic number 9 − 1 = 8, oxygen-18.'],[nucS(N(18,10)),false,'Neon-18 would need the atomic number to go up (that is beta decay). A positron takes +1 away.'],
@@ -363,13 +357,16 @@ function balWords(m){const mode=m||pick(['alpha','alpha','beta','beta','positron
 function bombQ(){const b=pick(BOMB),L=b.L.map(term),R=b.R.map(term);const r1=R.filter(t=>t.coef===1),l1=L.filter(t=>t.coef===1);pick(Math.random()<0.7&&r1.length?r1:l1.length?l1:r1).blank=1;
  return nucQ({prompt:'Bombardment (transmutation): a nucleus is hit by a particle and changes into a new element. Fill in the missing term.',L,R,hint:NUC_HINT+' "Bombarded with" puts the particle on the left side. A coefficient counts more than once (2 ¹₀n = 2 on top).',why:`Top: ${L.map(t=>(t.coef>1?t.coef+'×':'')+t.x.A).join(' + ')} = ${R.map(t=>(t.coef>1?t.coef+'×':'')+t.x.A).join(' + ')}. Bottom: ${L.map(t=>(t.coef>1?t.coef+'×':'')+t.x.Z).join(' + ')} = ${R.map(t=>(t.coef>1?t.coef+'×':'')+t.x.Z).join(' + ')}. ${b.note}`,video:L.length+R.length>3||b.R.some(r=>r[0]>1)?'bomb2':'bomb',topic:'bomb'})}
 function dtypeQ(){const mode=pick(TYPES),p=pickDecay(mode),e=decayEq(p,mode);return typeQ(mode,{prompt:'What kind of nuclear reaction is this?',html:eqHTML(e.L,e.R)})}
-function multiQ(){const seqs=[['alpha','beta'],['beta','alpha'],['alpha','alpha'],['alpha','beta','beta'],['alpha','alpha','beta']],seq=pick(seqs),p=pickDecay('alpha');let x=p;seq.forEach(m=>{x=decayOf(x,m).prod});
- const name=s=>s.map(m=>({alpha:'an alpha particle',beta:'a beta particle'}[m])).join(', then ');const opts=[[nucS(x),true,`Mass: ${p.A}${seq.map(m=>m==='alpha'?' − 4':' − 0').join('')} = ${x.A}. Atomic number: ${p.Z}${seq.map(m=>m==='alpha'?' − 2':' + 1').join('')} = ${x.Z}, ${ENAME[x.Z]}.`]];
+/* Real natural decay series (U-238, U-235, Th-232; β⁻ branch at Bi), so every step in a multi-step question really happens. */
+const REAL_CHAINS=[[N(238,92),'abbaaaaabbabba'],[N(235,92),'ababaaaabab'],[N(232,90),'abbaaaabba']];
+function multiQ(){const [p0,code]=pick(REAL_CHAINS),L=pick([2,2,3]),i=Math.floor(Math.random()*(code.length-L+1)),seq=[...code.slice(i,i+L)].map(c=>c==='a'?'alpha':'beta');
+ let p=p0;for(let k=0;k<i;k++)p=decayOf(p,code[k]==='a'?'alpha':'beta').prod;let x=p;seq.forEach(m=>{x=decayOf(x,m).prod});
+ const name=s=>{const g=[];s.forEach(m=>{const l=g[g.length-1];if(l&&l[0]===m)l[1]++;else g.push([m,1])});return g.map(([m,n])=>(n===1?(m==='alpha'?'an alpha particle':'a beta particle'):`${['','','two','three'][n]} ${m} particles`)).join(', then ')};const opts=[[nucS(x),true,`Mass: ${p.A}${seq.map(m=>m==='alpha'?' − 4':' − 0').join('')} = ${x.A}. Atomic number: ${p.Z}${seq.map(m=>m==='alpha'?' − 2':' + 1').join('')} = ${x.Z}, ${ENAME[x.Z]}.`]];
  const seen=new Set([x.A+','+x.Z]);const add=(A,Z,why)=>{if(Z<1||seen.has(A+','+Z))return;seen.add(A+','+Z);opts.push([nucS(N(A,Z)),false,why])};
  const na=seq.filter(m=>m==='alpha').length,nb=seq.length-na;
  add(p.A-4*na,p.Z-2*na-nb,'Beta decay raises the atomic number by 1 (a neutron becomes a proton); it does not lower it.');add(p.A-4*na-nb,p.Z-2*na+nb,'A beta particle has mass number 0, so beta decay does not change the mass number.');
  add(p.A-4*na,p.Z-2*na,'You left out the beta decay. Each beta adds 1 to the atomic number.');add(p.A-2*na,p.Z-4*na+nb,'Alpha lowers the mass by 4 and the atomic number by 2, not the other way around.');add(p.A-4*(na+1),p.Z-2*(na+1)+nb,'Count the alpha decays again.');
- return mc({prompt:`${cap(nname(p))} gives off ${name(seq)}. Which nucleus is left at the end?`,choices:opts.slice(0,4),hint:'Do one step at a time. Alpha: A − 4, Z − 2. Beta: A same, Z + 1.',video:'multi',topic:'balance'})}
+ return mc({prompt:`${cap(nname(p))} decays in steps (each new nucleus decays again): ${name(seq)}. Which nucleus is left at the end?`,choices:opts.slice(0,4),hint:'Do one step at a time. Alpha: A − 4, Z − 2. Beta: A same, Z + 1.',video:'multi',topic:'balance'})}
 /* ============================== 🛡️ SHIELD LAB QUESTIONS ============================== */
 const SLQ=[
  ()=>mc({prompt:'Alpha particles are big and slow. Watch the counter at 2 cm, then slide it out to 10 cm or more. What happens to the count?',lab:{kind:'shield',o:{rad:'alpha',sh:'none',d:2}},task:{say:'With α and No shield, slide the counter from 2 cm out past 8 cm.',ok:s=>s.rad==='alpha'&&s.sh==='none'&&s.d>=8&&s.dSeen.some(d=>d<=4)},
@@ -779,7 +776,9 @@ function slip(code){if(!code||!SLIPS[code])return '';const q=state.q||{};if(!q.f
  return `<div class="fixnudge">🔧 That is ${n} times for: <b>${SLIPS[code][0]}</b>. <br><button type="button" class="btn hint" data-fix="${code}">Practice this (5 questions)</button></div>`}
 function renderFix(){const el=$('fixList');if(!el)return;const top=Object.entries(J.slips||{}).filter(([k,v])=>v>0&&SLIPS[k]).sort((a,b)=>b[1]-a[1]).slice(0,3);
  el.innerHTML=`<b>🔧 Fix my mistakes</b>${top.length?top.map(([k,v])=>`<div>${SLIPS[k][0]} <span style="color:#5c6a75">(${v}×)</span><br><button type="button" class="btn hint" data-fix="${k}">Practice this</button></div>`).join(''):'<div style="color:#5c6a75">Slips you repeat (like a beta particle written as +1) show up here with a practice set.</div>'}`}
-function startFix(code){state.fix={code,left:5,n:0};if(state.mode==='quiz'){state.mode='balance';ui.mode=state.mode;saveUI();buildModes()}next();$('practice').scrollIntoView({behavior:'smooth',block:'start'})}
+/* scroll only through ddView (embed.js; also moves the Canvas page). Plain scrolling only if embed.js did not load. */
+function goTo(el,center){if(!el)return;if(window.ddView)(center?ddView.reveal(el,{block:'center'}):ddView.toQuestion(el));else el.scrollIntoView({behavior:'smooth',block:center?'center':'start'})}
+function startFix(code){state.fix={code,left:5,n:0};if(state.mode==='quiz'){state.mode='balance';ui.mode=state.mode;saveUI();buildModes()}next();goTo($('practice'))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fix]');if(b)startFix(b.dataset.fix)});
 function award(assisted){const before=Math.floor(J.xp/100);if(assisted)J.xp+=2;else{J.xp+=10+Math.min(state.streak,5)*2;J.correct++;J.best=Math.max(J.best,state.streak);J.modes[state.mode]=(J.modes[state.mode]||0)+1}
  earn();if(Math.floor(J.xp/100)>before)toast('Level up!');try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
@@ -806,7 +805,7 @@ function log(ok){if(state.logged)return;state.logged=true;const q=state.q||{},Q=
  try{window.ddTrack&&ddTrack({game:'nuclear',course:'3A',mode:Q?(Q.kind==='exam'?'Exam rehearsal':'Practice run'):state.fix?'Fix my mistakes':MODES.find(m=>m.id===state.mode).title,topic:q.topic||q.video||'',correct:!!ok,
   slip:q.firstSlip?'nuc-'+q.firstSlip:'',item:it.item,pick:it.pick,key:it.key,ver:it.ver,ex:Q?Q.ex:'',sec:q.t0?(Date.now()-q.t0)/1000:''})}catch(e){}}
 const MODE_GROUPS=[['Learn',['decay']],['Practice',['balance','shield','half','power','ideas','case']],['Test yourself',['quiz']]];/* learning order (button standard 2026-12-08); ids and ?mode= links unchanged */
-function mgroup(h){return '<div class="mgroup" style="--n:'+(h.split('<button').length-1)+'">'+h+'</div>'}
+function mgroup(h){return '<div class="mgroup dd-mgroup" style="--n:'+(h.split('<button').length-1)+'">'+h+'</div>'}
 function buildModes(){const fresh=!J.xp&&!J.correct&&!J.bestQuiz;$('modes').innerHTML=MODE_GROUPS.map(([g,ids],gi)=>mgroup(`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ids.map(id=>MODES.find(m=>m.id===id)).map(m=>`<button type="button" class="mode${ids.length===1?' solo':''} ${m.id===state.mode?'on':''}" aria-pressed="${m.id===state.mode}" data-m="${m.id}" style="--mb:${m.mb};--ma:${m.ma}"><span class="ic art" aria-hidden="true"><img src="assets/mode-${m.id}.webp" alt="" onerror="this.parentNode.classList.remove('art');this.parentNode.textContent='${m.icon}'"></span><b>${m.title}${fresh&&m.id==='decay'?'<span class="dd-start">Start here</span>':''}</b><small>${m.short}</small></button>`).join(''))).join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.fix=null;state.mode=b.dataset.m;ui.mode=state.mode;saveUI();buildModes();next()})}
 /* labs */
@@ -823,7 +822,7 @@ function startQuiz(kind){clearInterval(startQuiz.tk);state.quiz={kind,plan:(kind
 function quizPick(){stopLabs();clearInterval(startQuiz.tk);state.quiz=null;state.q={};state.done=true;
  $('practice').classList.add('quizdone','quizpick');$('modeTitle').textContent='Skill Check: choose one';fb('','');$('hintBox').className='hintbox';
  $('qArea').innerHTML=`<div class="qpick"><button type="button" class="pickcard" data-kind="practice"><b>🎯 Practice run</b><span>${QUIZ_PLAN.length} questions, one per topic. 💡 Hints, 🪜 Step Map and retries are on. Your score counts first tries.</span></button><button type="button" class="pickcard" data-kind="exam"><b>📝 Exam rehearsal</b><span>${EXAM_PLAN.length} questions in test format: one try each, no hints, a running clock. You see every answer and explanation at the end.</span></button></div>`;
- $('qArea').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{startQuiz(b.dataset.kind);next();$('practice').scrollIntoView({behavior:'smooth',block:'start'});$('modeTitle').focus({preventScroll:true})});
+ $('qArea').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{startQuiz(b.dataset.kind);next();goTo($('practice'));$('modeTitle').focus({preventScroll:true})});
  ['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);video();stats()}
 function chainParts(q){const a=[];for(let p=q;p;p=p.prev)a.unshift({prompt:p.prompt,ans:ansText(p),why:p.why,yours:p.yours||''});return a}
 function yours(q){if(q.type==='num'){const i=$('numIn');return i&&i.value.trim()?esc(i.value.trim())+(q.unit?' '+q.unit:''):''}
@@ -841,7 +840,7 @@ function quizSummary(){const Q=state.quiz,n=Q.res.filter(r=>r.ok).length,tot=Q.r
   <h3 style="margin:14px 0 4px">Your study plan</h3>${plan?`<div class="plan">${plan}</div>`:'<p>Nothing to review: every topic was right. Try another Skill Check to be sure!</p>'}${review}
   <button type="button" class="btn check" id="againBtn" style="margin-top:14px">${X?'📝 Another exam rehearsal':'🎯 Another practice run'}</button> <button type="button" class="btn hint" id="otherBtn" style="margin-top:10px">${X?'🎯 Try a practice run':'📝 Try an exam rehearsal'}</button></div>`;
  ['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);fb('','');$('newBtn').textContent='New Skill Check ↻';$('practice').classList.add('quizdone');$('practice').classList.remove('quizmode');$('modeTitle').textContent=(X?'Exam rehearsal':'Practice run')+' results';
- $('qArea').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{state.mode=TOPICS[b.dataset.go][1];ui.mode=state.mode;saveUI();buildModes();next();$('practice').scrollIntoView({behavior:'smooth'})});
+ $('qArea').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{state.mode=TOPICS[b.dataset.go][1];ui.mode=state.mode;saveUI();buildModes();next();goTo($('practice'))});
  $('qArea').querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>{state.q={video:TOPICS[b.dataset.vid][2]};video();openVideo()});
  $('againBtn').onclick=()=>{startQuiz(Q.kind);next();$('modeTitle').focus()};$('otherBtn').onclick=()=>{startQuiz(X?'practice':'exam');next();$('modeTitle').focus()};$('againBtn').focus({preventScroll:true})}
 function next(){clearTimeout(taskPoll.t);
@@ -861,7 +860,7 @@ function next(){clearTimeout(taskPoll.t);
  if(q.story)h+=`<div class="story">${q.story}</div>`;
  h+=`<p class="prompt">${MF.ts(q.prompt)}</p>`;
  if(q.task)h+=`<div class="task" id="taskBox" role="status" aria-live="polite"><span aria-hidden="true">👉</span><span>${q.task.say}</span></div>`;
- if(q.lab)h+=`<div id="labHere"></div>`;
+ if(q.lab)h+=`<div id="labHere" class="dd-split-left"></div>`;
  if(q.html)h+=`<div class="qbox"><span class="eq">${q.html}</span></div>`;
  h+=bodyHTML(q);
  $('qArea').innerHTML=h;['checkBtn','hintBtn','showBtn'].forEach(id=>{$(id).disabled=false;$(id).classList.remove('hidden')});$('newBtn').hidden=state.mode==='quiz';/* Skip: not in the Skill Check */
@@ -944,8 +943,11 @@ function checkNum(q){const raw=$('numIn').value.trim();if(!raw)return fb('bad','
 const ALIAS={alpha:['he','α','alpha','a'],beta:['e','β','β-','β⁻','e-','e⁻','b','beta'],positron:['e','β','β+','β⁺','e+','e⁺','positron'],gamma:['γ','g','y','gamma'],neutron:['n'],proton:['h','p']};
 function readZ(s){s=String(s).replace(/[−–—]/g,'-').replace(/\s+/g,'');if(/^[+-]?\d+$/.test(s))return +s;let m=s.match(/^(\d+)([+-])$/);if(m)return m[2]==='-'?-m[1]:+m[1];return NaN}
 function symOK(typed,x){const t=typed.trim();if(!t)return false;if(x.part)return ALIAS[x.part].includes(t.toLowerCase());return t.toLowerCase()===x.s.toLowerCase()}
-function nucErrors(q){const blocks=[...$('nucBox').querySelectorAll('.blank')];const errs=[];const all=[...q.L,...q.R];const side=t=>q.L.includes(t)?'L':'R';
- const val=q.blanks.map((t,i)=>{const b=blocks[i];return {t,b,A:b.querySelector('.bA').value.trim(),Z:b.querySelector('.bZ').value.trim(),S:b.querySelector('.bS').value.trim()}});
+/* Two blanks on the same side (e.g. "fill in both products"): the student may write them in either order, so grade both orders and keep the better one. */
+function nucErrors(q){const e1=nucErrs1(q,q.blanks);if(!e1.length||e1[0][0]==='empty'||q.blanks.length!==2)return e1;
+ const [a,b]=q.blanks;if(q.L.includes(a)!==q.L.includes(b))return e1;const e2=nucErrs1(q,[b,a]);if(e2.length<e1.length){q.blanks=[b,a];return e2}return e1}
+function nucErrs1(q,blanks){const blocks=[...$('nucBox').querySelectorAll('.blank')];const errs=[];const all=[...q.L,...q.R];const side=t=>q.L.includes(t)?'L':'R';
+ const val=blanks.map((t,i)=>{const b=blocks[i];return {t,b,A:b.querySelector('.bA').value.trim(),Z:b.querySelector('.bZ').value.trim(),S:b.querySelector('.bS').value.trim()}});
  if(val.some(v=>v.A===''||v.Z===''||v.S===''))return [['empty','Fill in all three parts of every yellow box: the top number, the bottom number and the symbol.']];
  const tot=(s,k)=>all.filter(t=>side(t)===s).reduce((a,t)=>{const v=val.find(v=>v.t===t);const n=v?(k==='A'?parseInt(v.A,10):readZ(v.Z)):t.x[k];return a+(t.coef||1)*n},0);
  for(const v of val){const a=parseInt(v.A,10),z=readZ(v.Z);if(!/^\d+$/.test(v.A))errs.push([v.b,'The top number is a mass number: a whole number like 4 or 234.']);else if(!isFinite(z))errs.push([v.b,'The bottom number is an atomic number: a whole number like 90, or −1 for a beta particle (tap −).'])}
@@ -980,7 +982,7 @@ const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 function video(){const v=VIDEO_FOR[state.q?.video];const src=v?`https://www.youtube.com/embed/${v[0]}?start=${v[1]}&rel=0`:`https://www.youtube.com/embed/${FALLBACK_VIDEO}?rel=0`;
  $('vidCard').innerHTML=v?`<small>🎯 Matched to this question</small><b>${esc(v[2])}</b><div class="tip">Starts at ${mmss(v[1])}</div>`:'<small>📺 Introduction to nuclear chemistry</small>';
  $('player').dataset.want=src;if($('videoPanel').open&&$('player').src!==src)$('player').src=src}
-function openVideo(){$('videoPanel').open=true;$('player').src=$('player').dataset.want;$('videoPanel').scrollIntoView({behavior:'smooth',block:'center'})}
+function openVideo(){$('videoPanel').open=true;$('player').src=$('player').dataset.want;goTo($('videoPanel'),1)}
 $('videoPanel').addEventListener('toggle',()=>{if($('videoPanel').open&&!$('player').src)$('player').src=$('player').dataset.want});
 $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${t}</b><div>${MF.ts(d)}</div></div>`).join('');
 /* Check shows the feedback without pushing the question off the top (ddView: embed.js, also inside Canvas) */
