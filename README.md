@@ -2,7 +2,7 @@
 
 Study game for CHEM 3A, matched to Lecture 30 (Nuclear Chemistry), the Chapter 14 learning objectives in Canvas, the Week 17 MyOpenMath homework, and the CHEM 3A textbook's Chapter 14. Live at https://itsdrdan.github.io/nuclear/.
 
-Current version: 1.16.0
+Current version: 1.16.1
 
 - `index.html`: the whole game (standalone). Loads the brand kit (`games/brand/itsdrdan.css`, `embed.js`), `chemparse.v2.js` and `games/track.js` for anonymous stats.
 - Modes:
@@ -32,6 +32,7 @@ Current version: 1.16.0
 - 📺 Present to class (v1.8, hidden teacher switch): add `?present` to the link (or press Shift+P on a laptop) to send 5 or 10 Skill Check questions to the Final Boss Class Game (`../finalexam/assets/present.js`: projector, phones, teams, teacher report). Fill-in-the-box equations become "which one fills the ? box" (wrong choices don't balance, and the reason says which numbers); typed half-life and dose answers use the game's own slips as wrong choices. See finalexam INSTRUCTORS.md.
 - Source: edit `tools/page-src.html` (page, questions, UI) and `tools/engine-src.js` (nuclear data and the four labs), then `node tools/build.js` to rebuild `index.html`.
 - Tests: `node tools/check-mathfmt.js` (~100,000 texts: the equation display pass never changes wording or tags, no empty or nested centered lines, none in an option, and only n, Z, A, E, m, c italic, never the neutron n) and `node tools/check.js` (≈35,000 checks: every generated question has its answer among the choices and a reason for each wrong choice; every nuclear equation balances with real element symbols; numeric answers pass their own sig-fig rule; lecture-slide and MyOpenMath values; the fission lab sustains a chain with large fuel, fizzles with small fuel and stops with the rods in; fusion only when hot).
+- v1.16.1 (2026-12-30): Watch It Happen now has five atom experiments: Thomson, Millikan, gold foil, Bohr and Chadwick.
 - v1.16.0 (2026-12-30): 🎬 **Watch It Happen** button (shared `games/brand/watch.v1.js`): the gold foil experiment. The animations live in the textbook repos; edit them there.
 
 Game design and chemistry by ItsDrDan. Code written with AI assistance (Claude) and checked by the author. © ItsDrDan, all rights reserved; free to play, reuse by permission only (see LICENSE).
